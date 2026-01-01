@@ -21,7 +21,7 @@ class LoginWindow(QWidget):
     def init_ui(self):
         """初始化UI"""
         self.setWindowTitle('水下目标识别系统 - 登录')
-        self.setFixedSize(450, 580)
+        self.setFixedSize(450, 600)
         self.setStyleSheet("""
             QWidget {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -97,13 +97,13 @@ class LoginWindow(QWidget):
         # 主布局
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(50, 50, 50, 50)
-        main_layout.setSpacing(15)
+        main_layout.setSpacing(10)
         
-        # 顶部图标区域
-        icon_label = QLabel('🌊')
-        icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        icon_label.setStyleSheet('font-size: 48px; margin: 10px;')
-        main_layout.addWidget(icon_label)
+        # # 顶部图标区域
+        # icon_label = QLabel('🌊')
+        # icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        # icon_label.setStyleSheet('font-size: 48px; margin: 10px;')
+        # main_layout.addWidget(icon_label)
         
         # 标题
         title_label = QLabel('水下目标识别系统')
@@ -117,10 +117,10 @@ class LoginWindow(QWidget):
         subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main_layout.addWidget(subtitle)
         
-        main_layout.addSpacing(30)
+        main_layout.addSpacing(25)
         
         # 用户名输入框
-        username_label = QLabel('👤 用户名')
+        username_label = QLabel('用户名')
         username_label.setObjectName('field_label')
         main_layout.addWidget(username_label)
         
@@ -132,24 +132,23 @@ class LoginWindow(QWidget):
         main_layout.addSpacing(10)
         
         # 密码输入框
-        password_label = QLabel('🔒 密码')
+        password_label = QLabel('密码')
         password_label.setObjectName('field_label')
         main_layout.addWidget(password_label)
         
         self.password_input = QLineEdit()
         self.password_input.setPlaceholderText('请输入您的密码')
         self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
-        self.password_input.setMinimumHeight(48)
+        self.password_input.setMinimumHeight(45)
         main_layout.addWidget(self.password_input)
         
         # 提示信息
-        main_layout.addSpacing(5)
         self.info_label = QLabel('💡 默认账号: admin/admin123 或 user/user123')
         self.info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.info_label.setStyleSheet('color: rgba(255, 255, 255, 0.8); font-size: 11px;')
         main_layout.addWidget(self.info_label)
         
-        main_layout.addSpacing(10)
+        main_layout.addSpacing(20)
         
         # 登录按钮
         self.login_button = QPushButton('🚀 立即登录')
@@ -157,7 +156,6 @@ class LoginWindow(QWidget):
         self.login_button.setCursor(Qt.CursorShape.PointingHandCursor)
         main_layout.addWidget(self.login_button)
         
-        main_layout.addSpacing(5)
         
         # 注册按钮
         self.register_button = QPushButton('✨ 创建新账号')
@@ -165,8 +163,7 @@ class LoginWindow(QWidget):
         self.register_button.clicked.connect(self.show_register_dialog)
         self.register_button.setCursor(Qt.CursorShape.PointingHandCursor)
         main_layout.addWidget(self.register_button)
-        
-        main_layout.addStretch()
+        main_layout.addSpacing(15)
         
         # 版本信息
         version_label = QLabel('Version 1.0.0 | Powered by YOLOv11 🤖')
@@ -184,8 +181,17 @@ class LoginWindow(QWidget):
         username = self.username_input.text().strip()
         password = self.password_input.text().strip()
         
-        if not username or not password:
+        if not username and not password:
             QMessageBox.warning(self, '提示', '请输入用户名和密码')
+            self.username_input.setFocus()
+            return
+        elif not username:
+            QMessageBox.warning(self, '输入提示', '请输入用户名')
+            self.username_input.setFocus()
+            return
+        elif not password:
+            QMessageBox.warning(self, '输入提示', '请输入密码')
+            self.password_input.setFocus()
             return
         
         # 调用认证服务
@@ -205,4 +211,4 @@ class LoginWindow(QWidget):
         from .register_dialog import RegisterDialog
         dialog = RegisterDialog(self)
         if dialog.exec():
-            QMessageBox.information(self, '成功', '注册成功，请登录')
+            self._show_styled_message('注册成功', '注册成功，请使用新账号登录', 'success')
