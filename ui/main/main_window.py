@@ -246,7 +246,7 @@ class MainWindow(QMainWindow):
         user_layout.addWidget(switch_account_btn)
         
         # 退出按钮
-        logout_btn = QPushButton('🚪 退出登录')
+        logout_btn = QPushButton('🚪 退出系统')
         logout_btn.clicked.connect(self.logout)
         logout_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         logout_btn.setStyleSheet("""
@@ -283,10 +283,10 @@ class MainWindow(QMainWindow):
             self.close()
     
     def logout(self):
-        """退出登录"""
+        """退出系统"""
         reply = QMessageBox.question(
             self, 
-            '退出登录', 
+            '退出系统', 
             '确定要退出系统吗？',
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )
